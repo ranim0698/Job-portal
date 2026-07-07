@@ -1,0 +1,481 @@
+/* ===================================================================
+   CareerConnect — "Career Passport" design system
+   Concept: applying for a job is treated like a journey — job listings
+   read like boarding passes / ticket stubs, verified employers carry a
+   rotated ink-stamp seal, and the hero reads like a passport page.
+   =================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root{
+  --ink:        #12263A;   /* deep navy — dark surfaces */
+  --ink-2:      #1B3550;   /* lighter navy for gradients/hover */
+  --teal:       #0F6E63;   /* primary brand / links */
+  --teal-dark:  #0B4F47;
+  --brass:      #C99A3B;   /* accent / CTAs / stamps */
+  --brass-dark: #A97F2C;
+  --paper:      #F6F1E4;   /* warm paper background */
+  --paper-2:    #EFE8D6;
+  --white:      #FFFDF9;
+  --charcoal:   #22262B;
+  --slate:      #5C6570;
+  --line:       #D8CFB8;
+  --danger:     #B3462C;
+
+  --radius-card: 14px;
+  --shadow-card: 0 10px 30px rgba(18,38,58,0.10);
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+*{ box-sizing: border-box; }
+
+html{ scroll-behavior: smooth; }
+
+body{
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--charcoal);
+  background: var(--paper);
+  line-height: 1.55;
+}
+
+h1,h2,h3{
+  font-family: var(--font-display);
+  color: var(--ink);
+  margin: 0 0 .5em;
+}
+
+a{ color: inherit; text-decoration: none; }
+
+.eyebrow{
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--brass-dark);
+}
+
+/* ---------------- Navbar ---------------- */
+.navbar{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .9rem 5%;
+  background: rgba(246,241,228,0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo{
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.logo i{ color: var(--brass); }
+
+.nav-links{
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  margin: 0; padding: 0;
+}
+.nav-links a{
+  font-weight: 500;
+  color: var(--ink);
+  position: relative;
+  padding-bottom: 4px;
+}
+.nav-links a::after{
+  content:"";
+  position:absolute; left:0; bottom:0;
+  width:0; height:2px;
+  background: var(--brass);
+  transition: width .25s ease;
+}
+.nav-links a:hover::after{ width:100%; }
+
+.buttons{ display:flex; gap:.75rem; align-items:center; }
+
+.login-btn, .register-btn, .btn{
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: .92rem;
+  padding: .6rem 1.3rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all .2s ease;
+}
+.register-btn, .btn-primary{
+  background: var(--brass);
+  border-color: var(--brass);
+  color: var(--white);
+}
+.login-btn:hover{ background: var(--ink); color: var(--white); }
+.register-btn:hover, .btn-primary:hover{ background: var(--brass-dark); border-color: var(--brass-dark); }
+
+.menu-toggle{ display:none; font-size:1.3rem; cursor:pointer; }
+
+/* ---------------- Hero ("Passport page") ---------------- */
+.hero{
+  position: relative;
+  background: radial-gradient(1100px 500px at 85% -10%, var(--ink-2) 0%, var(--ink) 55%, var(--ink) 100%);
+  color: var(--white);
+  padding: 6rem 5% 5.5rem;
+  overflow: hidden;
+}
+.hero::before{
+  /* subtle passport guilloché-style ruled lines */
+  content:"";
+  position:absolute; inset:0;
+  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 34px);
+  pointer-events:none;
+}
+.hero-content{
+  position: relative;
+  max-width: 640px;
+}
+.hero-content .eyebrow{ color: var(--brass); }
+.hero-content h1{
+  color: var(--white);
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  line-height: 1.08;
+  margin-top: .4rem;
+}
+.hero-content p{
+  color: #D9E1E8;
+  font-size: 1.05rem;
+  max-width: 520px;
+}
+
+/* the stamp — signature element */
+.stamp{
+  position: absolute;
+  top: 2.2rem;
+  right: 6%;
+  width: 132px;
+  height: 132px;
+  border: 3px solid var(--brass);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transform: rotate(-14deg);
+  color: var(--brass);
+  font-family: var(--font-mono);
+  font-size: .62rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  opacity: .9;
+}
+.stamp::before{
+  content:"";
+  position:absolute; inset:7px;
+  border: 1px dashed var(--brass);
+  border-radius: 50%;
+}
+.stamp span{ display:block; font-size: .95rem; font-family: var(--font-display); font-style: italic; margin: .15rem 0; }
+
+.search-box{
+  margin-top: 2.4rem;
+  display: flex;
+  background: var(--white);
+  border-radius: 999px;
+  padding: .4rem;
+  max-width: 480px;
+  box-shadow: var(--shadow-card);
+}
+.search-box input{
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: .7rem 1.1rem;
+  font-family: var(--font-body);
+  font-size: .95rem;
+  color: var(--charcoal);
+}
+.search-box button{
+  border: none;
+  background: var(--teal);
+  color: var(--white);
+  font-weight: 600;
+  padding: .7rem 1.6rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+.search-box button:hover{ background: var(--teal-dark); }
+
+/* ---------------- Section shell ---------------- */
+section{ padding: 5rem 5%; }
+section > h2{
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+section > h2::after{
+  content:"";
+  display:block;
+  width: 54px; height: 3px;
+  background: var(--brass);
+  margin: .7rem auto 0;
+}
+
+/* ---------------- Jobs — ticket-stub cards ---------------- */
+.job-container{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.6rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.job-card{
+  background: var(--white);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 1.6rem 1.5rem 1.3rem;
+  position: relative;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.job-card:hover{ transform: translateY(-4px); box-shadow: 0 16px 34px rgba(18,38,58,0.15); }
+
+/* perforation between details and the "apply" stub */
+.job-card::before{
+  content:"";
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 64px;
+  border-top: 2px dashed var(--line);
+}
+.job-card::after{
+  content:"";
+  position: absolute;
+  left: -9px; bottom: 58px;
+  width: 18px; height: 18px;
+  background: var(--paper);
+  border-radius: 50%;
+  box-shadow: 246px 0 0 var(--paper);
+}
+
+.job-icon{
+  width: 42px; height: 42px;
+  display:flex; align-items:center; justify-content:center;
+  border-radius: 10px;
+  background: var(--paper-2);
+  color: var(--teal);
+  font-size: 1.1rem;
+  margin-bottom: .9rem;
+}
+
+.job-card h3{ font-size: 1.15rem; margin-bottom: .35rem; }
+.job-card p{ margin: .18rem 0; font-size: .88rem; color: var(--slate); }
+.job-card p strong{ color: var(--charcoal); font-weight: 600; }
+.job-card .job-desc{ margin: .6rem 0 1.4rem; font-size: .88rem; color: var(--slate); flex:1; }
+
+.job-card .job-code{
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  color: var(--slate);
+  letter-spacing: .04em;
+  margin-bottom: .2rem;
+}
+
+.job-card button{
+  align-self: flex-start;
+  margin-top: .8rem;
+  border: none;
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 600;
+  padding: .55rem 1.3rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: .85rem;
+  transition: background .2s ease;
+}
+.job-card button:hover{ background: var(--teal); }
+
+/* ---------------- Companies ---------------- */
+.companies{ background: var(--paper-2); }
+.company-list{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.company{
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 1.8rem 1.4rem;
+  text-align: center;
+  position: relative;
+}
+.company i{
+  font-size: 1.6rem;
+  color: var(--ink);
+  margin-bottom: .7rem;
+  display:block;
+}
+.company h3{ font-size: 1.05rem; margin-bottom: .25rem; }
+.company p{ color: var(--slate); font-size: .85rem; margin:0; }
+
+/* verified stamp badge on companies */
+.company .verified{
+  position:absolute; top: -12px; right: -12px;
+  width: 44px; height:44px;
+  border-radius:50%;
+  border: 2px solid var(--brass);
+  background: var(--white);
+  display:flex; align-items:center; justify-content:center;
+  color: var(--brass-dark);
+  font-size: .8rem;
+  transform: rotate(-12deg);
+}
+
+/* ---------------- About / features ---------------- */
+.features{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.feature{ text-align:center; padding: 1rem; }
+.feature i{
+  width: 56px; height:56px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--brass);
+  display:flex; align-items:center; justify-content:center;
+  font-size: 1.3rem;
+  margin: 0 auto 1rem;
+}
+.feature h3{ font-size: 1.05rem; }
+.feature p{ color: var(--slate); font-size: .9rem; }
+
+/* ---------------- Statistics ---------------- */
+.statistics{
+  background: var(--ink);
+  color: var(--white);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+  gap: 1.5rem;
+  text-align: center;
+}
+.stat h2{
+  color: var(--brass);
+  font-family: var(--font-mono);
+  font-size: 2.1rem;
+  margin-bottom: .2rem;
+}
+.stat p{ color: #C7D1D8; margin:0; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; }
+
+/* ---------------- Contact ---------------- */
+.contact{ max-width: 620px; margin: 0 auto; }
+#contactForm{ display:flex; flex-direction:column; gap: 1rem; }
+#contactForm input, #contactForm textarea{
+  font-family: var(--font-body);
+  padding: .85rem 1rem;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  font-size: .95rem;
+  outline: none;
+  transition: border-color .2s ease;
+}
+#contactForm input:focus, #contactForm textarea:focus{ border-color: var(--teal); }
+#contactForm textarea{ min-height: 120px; resize: vertical; }
+#contactForm button{
+  align-self: flex-start;
+}
+
+/* ---------------- Footer ---------------- */
+footer{
+  background: var(--ink);
+  color: #C7D1D8;
+  text-align:center;
+  padding: 2rem 5%;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+.social-icons{ margin-top: .8rem; display:flex; justify-content:center; gap:1.2rem; }
+.social-icons i{ font-size:1.1rem; color:#C7D1D8; cursor:pointer; transition: color .2s ease; }
+.social-icons i:hover{ color: var(--brass); }
+
+/* ---------------- Modal (apply form) ---------------- */
+.modal-overlay{
+  position: fixed; inset:0;
+  background: rgba(18,38,58,.55);
+  display:none;
+  align-items:center; justify-content:center;
+  z-index: 100;
+  padding: 1rem;
+}
+.modal-overlay.open{ display:flex; }
+.modal{
+  background: var(--white);
+  border-radius: var(--radius-card);
+  max-width: 460px;
+  width:100%;
+  padding: 2rem;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal h3{ margin-bottom: .3rem; }
+.modal .modal-sub{ color: var(--slate); font-size: .85rem; margin-bottom: 1.2rem; }
+.modal-close{
+  position:absolute; top: 1rem; right: 1.1rem;
+  background:none; border:none; font-size:1.2rem; cursor:pointer; color: var(--slate);
+}
+.modal form{ display:flex; flex-direction:column; gap: .9rem; }
+.modal input, .modal textarea{
+  font-family: var(--font-body);
+  padding: .75rem .9rem;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  font-size: .92rem;
+  outline:none;
+}
+.modal input:focus, .modal textarea:focus{ border-color: var(--teal); }
+.modal .form-msg{ font-size: .85rem; padding: .1rem 0; }
+.form-msg.success{ color: var(--teal-dark); }
+.form-msg.error{ color: var(--danger); }
+
+/* ---------------- Toast ---------------- */
+.toast{
+  position: fixed; bottom: 1.5rem; right: 1.5rem;
+  background: var(--ink); color: var(--white);
+  padding: .85rem 1.3rem; border-radius: 10px;
+  font-size: .9rem; box-shadow: var(--shadow-card);
+  z-index: 200; opacity:0; transform: translateY(10px);
+  transition: all .25s ease;
+  pointer-events:none;
+}
+.toast.show{ opacity:1; transform: translateY(0); }
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 880px){
+  .nav-links, .buttons{ display:none; }
+  .menu-toggle{ display:block; }
+  .stamp{ display:none; }
+}

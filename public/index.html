@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerConnect Job Portal</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<!-- Navigation -->
+<header>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-briefcase"></i>
+            CareerConnect
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#jobs">Jobs</a></li>
+            <li><a href="#companies">Companies</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="buttons">
+            <a href="dashboard.html" class="login-btn">Admin Login</a>
+        </div>
+
+        <div class="menu-toggle">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+
+    <div class="stamp"><span>Verified</span>Employers Only</div>
+
+    <div class="hero-content">
+        <div class="eyebrow">Your career, stamped &amp; approved</div>
+        <h1>Find Your Dream Job Today</h1>
+
+        <p>
+            CareerConnect helps job seekers connect with top employers.
+            Explore thousands of opportunities across different industries
+            and take the next step in your career.
+        </p>
+
+        <div class="search-box">
+            <input
+            type="text"
+            id="searchJob"
+            placeholder="Search job title or location...">
+
+            <button onclick="searchJob()">
+                Search
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Featured Jobs -->
+<section class="jobs" id="jobs">
+
+    <h2>Featured Jobs</h2>
+
+    <div class="job-container" id="jobContainer">
+        <p style="text-align:center;color:var(--slate)" id="jobsLoading">Loading jobs…</p>
+    </div>
+
+</section>
+
+<!-- Top Companies -->
+<section class="companies" id="companies">
+
+    <h2>Top Hiring Companies</h2>
+
+    <div class="company-list" id="companyList">
+        <p style="text-align:center;color:var(--slate)" id="companiesLoading">Loading companies…</p>
+    </div>
+
+</section>
+
+<!-- Why Choose Us -->
+<section class="about" id="about">
+
+    <h2>Why Choose CareerConnect?</h2>
+
+    <div class="features">
+
+        <div class="feature">
+            <i class="fa-solid fa-briefcase"></i>
+            <h3>Thousands of Jobs</h3>
+            <p>Browse job opportunities from trusted employers across the country.</p>
+        </div>
+
+        <div class="feature">
+            <i class="fa-solid fa-user-check"></i>
+            <h3>Verified Employers</h3>
+            <p>Every employer is verified before posting vacancies.</p>
+        </div>
+
+        <div class="feature">
+            <i class="fa-solid fa-clock"></i>
+            <h3>Quick Application</h3>
+            <p>Apply for your dream job within minutes.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Statistics -->
+<section class="statistics" id="statsSection">
+
+    <div class="stat">
+        <h2 id="statJobs">—</h2>
+        <p>Jobs Posted</p>
+    </div>
+
+    <div class="stat">
+        <h2 id="statCompanies">—</h2>
+        <p>Companies</p>
+    </div>
+
+    <div class="stat">
+        <h2 id="statApplications">—</h2>
+        <p>Applications Submitted</p>
+    </div>
+
+    <div class="stat">
+        <h2 id="statHires">—</h2>
+        <p>Successful Hires</p>
+    </div>
+
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+    <h2>Contact Us</h2>
+
+    <form id="contactForm">
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email Address" required>
+        <textarea placeholder="Write your message..." required></textarea>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+    </form>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>&copy; 2026 CareerConnect Job Portal. All Rights Reserved.</p>
+    <div class="social-icons">
+        <i class="fab fa-facebook"></i>
+        <i class="fab fa-twitter"></i>
+        <i class="fab fa-linkedin"></i>
+        <i class="fab fa-instagram"></i>
+    </div>
+</footer>
+
+<!-- Apply Modal -->
+<div class="modal-overlay" id="applyModal">
+    <div class="modal">
+        <button class="modal-close" id="closeModal">&times;</button>
+        <h3 id="modalJobTitle">Apply for role</h3>
+        <p class="modal-sub" id="modalJobMeta"></p>
+
+        <form id="applyForm">
+            <input type="hidden" id="applyJobId">
+            <input type="text" id="applyName" placeholder="Full Name" required>
+            <input type="email" id="applyEmail" placeholder="Email Address" required>
+            <input type="tel" id="applyPhone" placeholder="Phone Number">
+            <input type="file" id="applyResume" accept=".pdf,.doc,.docx">
+            <textarea id="applyCoverLetter" placeholder="Why are you a good fit for this role?"></textarea>
+            <div class="form-msg" id="applyMsg"></div>
+            <button type="submit" class="btn btn-primary">Submit Application</button>
+        </form>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- JavaScript -->
+<script src="script.js"></script>
+</body>
+</html>
